@@ -16,6 +16,10 @@ EXCUSE = (
 
 
 def main() -> int:
+    # Gate: /output/entry.txt must be 1-140 characters. Fail loudly here
+    # rather than shipping an invalid entry.
+    if not 1 <= len(EXCUSE) <= 140:
+        raise ValueError(f"excuse is {len(EXCUSE)} chars, must be 1-140")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
